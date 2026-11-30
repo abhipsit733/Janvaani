@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Janvaani · Staff view</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Devanagari:wght@600&display=swap">
+<link rel="stylesheet" href="/theme.css">
+<style>
+  table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.data th { text-align: left; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.data td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data tr:last-child td { border-bottom: 0; }
+  select.status-select { padding: 7px 9px; font-size: 12.5px; border-radius: 9px; }
+  .scroll { overflow-x: auto; }
+  .urgent { color: var(--rose); font-weight: 650; }
+
+  /* Sign-in */
+  .gate { max-width: 380px; margin: 64px auto; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .gate h2 { margin: 0 0 6px; font-size: 21px; }
+  .gate label { display: block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+  .gate input { width: 100%; box-sizing: border-box; padding: 12px 13px; border-radius: 11px; border: 1px solid var(--line); font: inherit; }
+  .gate .hint { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+  .gate .err { color: var(--rose); font-size: 13px; margin-top: 10px; min-height: 18px; }
+  [hidden] { display: none !important; }
+
+  /* One complaint, opened up */
+  tr.detail-row > td { background: rgba(0,0,0,.02); }
+  .detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .detail { grid-template-columns: 1fr; } }
+  .detail h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .detail p.said { margin: 0; font-style: italic; line-height: 1.5; }
+
+  /* The facts, one labelled row each */
+  .facts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+  .facts li { display: grid; grid-template-columns: 128px 1fr; gap: 10px; align-items: baseline;
+    padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.62); }
+  .facts .k { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .facts .v { font-size: 13.5px; font-weight: 600; line-height: 1.45; word-break: break-word; }
+  @media (max-width: 520px) { .facts li { grid-template-columns: 1fr; gap: 2px; } }
+  .u-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .u-chip.u-high { background: rgba(244,63,94,.13); color: #be123c; }
+  .u-chip.u-medium { background: rgba(245,158,11,.16); color: #b45309; }
+  .u-chip.u-low { background: rgba(100,116,139,.13); color: #475569; }
+
+  /* History, with a coloured dot and a little icon for every step */
+  .history-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .history-item { position: relative; padding: 0 0 16px 40px; }
+  .history-item:last-child { padding-bottom: 0; }
+  .history-item::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
+  .history-item:last-child::before { display: none; }
+  .history-dot { position: absolute; left: 0; top: 0; width: 27px; height: 27px; border-radius: 50%;
+    display: grid; place-items: center; }
+  .history-dot svg { width: 15px; height: 15px; fill: none; stroke: currentColor;
+    stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .history-label { font-weight: 700; font-size: 13.5px; line-height: 1.35; }
+  .history-note { font-size: 13px; line-height: 1.45; margin-top: 2px; }
+  .history-when { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: var(--font-mono, monospace); }
+  .history-item.sky .history-dot { background: rgba(56,189,248,.18); color: #0284c7; box-shadow: 0 0 0 3px rgba(56,189,248,.13); }
+  .history-item.amber .history-dot { background: rgba(245,158,11,.18); color: #b45309; box-shadow: 0 0 0 3px rgba(245,158,11,.13); }
+  .history-item.mint .history-dot { background: rgba(16,185,129,.18); color: #047857; box-shadow: 0 0 0 3px rgba(16,185,129,.13); }
+  .history-item.violet .history-dot { background: rgba(139,92,246,.18); color: #6d28d9; box-shadow: 0 0 0 3px rgba(139,92,246,.13); }
+  .history-item.orange .history-dot { background: rgba(249,115,22,.18); color: #c2410c; box-shadow: 0 0 0 3px rgba(249,115,22,.13); }
+  .history-item.rose .history-dot { background: rgba(244,63,94,.16); color: #be123c; box-shadow: 0 0 0 3px rgba(244,63,94,.12); }
+  .detail-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .detail-actions input { flex: 1 1 200px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); font: inherit; font-size: 13px; }
+  .detail-actions :disabled { opacity: .55; cursor: not-allowed; }
+  .detail-actions.closed { opacity: .85; }
+  .detail-closed { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .demo { margin-top: 18px; padding: 12px 14px; border: 1px dashed rgba(16,185,129,.55); border-radius: 12px; background: rgba(16,185,129,.08); }
+  .demo-title { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); }
+  .demo-line { margin: 0; font-size: 14px; line-height: 1.7; }
+  .demo-line + .demo-line { margin-top: 2px; }
+  .demo code { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+  .linkish { background: none; border: 0; color: var(--mint); font: inherit; font-size: 12.5px; cursor: pointer; padding: 0; text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>Janvaani</div>
+  </div>
+  <div class="topbar-actions">
+    <a class="ghost-btn" href="/">Resident app</a>
+    <button class="ghost-btn" id="btn-logout" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Shown until someone signs in. -->
+  <section class="gate" id="gate" hidden>
+    <h2>Staff sign-in</h2>
+    <p class="sub" style="margin:0">Only staff can see complaints, phone numbers and payments.</p>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="err" id="login-error" role="alert"></div>
+      <button class="btn primary" type="submit" style="width:100%;margin-top:12px">Sign in</button>
+    </form>
+    <div class="demo" id="demo-hint">
+      <p class="demo-title">Demo sign-in details</p>
+      <p class="demo-line">Username: <code id="demo-username">admin</code></p>
+      <p class="demo-line">Password: <code>janvaani2026</code></p>
+    </div>
+  </section>
+
+  <div id="console" hidden style="padding-top:26px">
+    <h2 style="margin:0 0 6px">Today's desk</h2>
+    <p class="sub" style="margin-bottom:20px">
+      Every complaint a resident filed, what they actually said, and where.
+      Open a complaint to see the full story and answer it.
+    </p>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:17px">Complaints</h3>
+          <p class="tiny muted" style="margin:0">Oldest unanswered first. Tap “Open” for the full details.</p>
+        </div>
+        <div class="row" style="flex:0 0 auto">
+          <button class="btn quiet small" id="btn-reset" type="button">Reset demo data</button>
+        </div>
+      </div>
+      <div class="scroll mt" id="complaints"></div>
+    </div>
+
+    <footer class="site">
+      <span>Janvaani | Scaler X Wispr Flow</span>
+    </footer>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

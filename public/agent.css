@@ -1,0 +1,46 @@
+/* Janvaani assistant - only the bits the rest of the app does not already style. */
+
+#view-agent .panel { padding-bottom: 18px; }
+
+.agent-head { margin-bottom: 16px; }
+.agent-head h2 { margin: 0 0 4px; }
+.agent-head .sub { margin: 0; max-width: 46ch; }
+
+.agent-pill {
+  background: #e7f8f0;
+  color: #0b7a5f;
+  white-space: nowrap;
+  margin-left: 8px;
+  vertical-align: middle;
+  font-size: 11px;
+}
+
+#agent-thread { max-height: 52vh; margin-bottom: 4px; }
+
+#agent-thread .agent-card {
+  max-width: 86%;
+  padding: 0 2px 2px;
+}
+
+#agent-thread .agent-card + .agent-card { margin-top: 10px; }
+#agent-thread .agent-card:last-child { margin-bottom: 6px; }
+
+#agent-thread .agent-card .record { margin-bottom: 10px; }
+#agent-thread .agent-card .timeline { margin-top: 10px; }
+
+#agent-choices:empty { display: none; }
+
+/* the ticket status result sits on a light sky blue card */
+#status-out .panel {
+  background: #e0f2fe !important;
+  border-color: #bae6fd;
+}
+
+#view-agent .actions { margin-top: 14px; }
+
+@media (max-width: 560px) {
+  .agent-head .sub { max-width: none; }
+  #agent-thread .agent-card { max-width: 100%; }
+  #agent-thread { max-height: 40vh; }
+  .agent-pill { margin-left: 4px; }
+}

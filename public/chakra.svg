@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#0b3d91" stroke-width="4">
+  <circle cx="100" cy="100" r="94"/>
+  <circle cx="100" cy="100" r="10" fill="#0b3d91" stroke="none"/>
+  <g stroke-width="3.2">
+    <line x1="100" y1="100" x2="100" y2="6"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(15 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(30 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(45 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(60 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(75 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(90 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(105 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(120 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(135 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(150 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(165 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(180 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(195 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(210 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(225 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(240 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(255 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(270 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(285 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(300 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(315 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(330 100 100)"/>
+    <line x1="100" y1="100" x2="100" y2="6" transform="rotate(345 100 100)"/>
+  </g>
+  <circle cx="100" cy="100" r="20"/>
+</svg>

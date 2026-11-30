@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Janvaani - report civic problems and pay municipal tax by speaking, in Hindi or English.">
+<title>Janvaani - speak your civic problem, pay your tax</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Janvaani">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Devanagari:wght@600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/agent.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%236ee7b7'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>Janvaani</div>
+  </div>
+  <div class="topbar-actions">
+    <div class="lang-toggle" role="group" aria-label="Spoken language">
+      <button id="lang-en" class="on" type="button">EN</button>
+      <button id="lang-hi" type="button">हिं</button>
+    </div>
+    <button id="install-btn" class="ghost-btn hidden" type="button">Install app</button>
+    <a class="ghost-btn" href="/admin">Staff view</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="browser-notice" class="notice hidden"></div>
+
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view active">
+    <div class="hero reveal">
+      <h1>Your city listens<br><span class="hl">when you speak.</span></h1>
+      <p class="lede">
+        Report a civic issue in Hindi or English, receive a ticket,
+        and pay your tax effortlessly.
+      </p>
+    </div>
+
+    <div class="mic-stage reveal">
+      <button class="mic-btn" id="mic-btn" type="button" aria-label="Speak your problem">
+        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2.2" width="6" height="11" rx="3"></rect>
+          <path d="M5.4 11.3a6.6 6.6 0 0 0 13.2 0"></path>
+          <path d="M12 17.9v3.4"></path>
+          <path d="M8.4 21.3h7.2"></path>
+        </svg>
+      </button>
+      <div class="mic-hint" id="mic-hint">Tap &amp; Speak</div>
+    </div>
+
+    <div class="grid">
+      <button class="card action reveal" id="go-report" type="button">
+        <span class="icon">🗣</span>
+        <h3>Report a problem</h3>
+        <p>Streetlight, water, drain, garbage. Speak or type it.</p>
+      </button>
+      <button class="card action reveal" id="go-tax" type="button">
+        <span class="icon">🧾</span>
+        <h3>Pay my tax</h3>
+        <p>See what's due, then pay in your UPI app.</p>
+      </button>
+      <button class="card action reveal" id="go-status" type="button">
+        <span class="icon">🔎</span>
+        <h3>Check status</h3>
+        <p>Phone plus ticket. See what got done — and what didn't.</p>
+      </button>
+    </div>
+
+    <div class="section reveal">
+      <h2>One sentence is the whole form</h2>
+      <p class="sub">No menus. No forms. Speak, hear it back, done.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="n">1</span>
+          <h4>Speak</h4>
+          <p>“Streetlight in Ward 12 has been off for five days.”</p>
+        </div>
+        <div class="step">
+          <span class="n">2</span>
+          <h4>It reads it back</h4>
+          <p>Problem, place, urgency. Nothing is filed until you say yes.</p>
+        </div>
+        <div class="step">
+          <span class="n">3</span>
+          <h4>You get a ticket</h4>
+          <p>A short number, spoken to you, plus an SMS.</p>
+        </div>
+        <div class="step">
+          <span class="n">4</span>
+          <h4>You can check it</h4>
+          <p>See the full timeline — including when nobody acted.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section reveal">
+      <h2>Tax you can hear coming</h2>
+      <p class="sub">Get the amount and the date in advance, with any late fee already worked out.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="n">✓</span>
+          <h4>Read back before paying</h4>
+          <p>Amount, late fee, total — spoken before anything happens.</p>
+        </div>
+        <div class="step">
+          <span class="n">🔒</span>
+          <h4>Your PIN stays yours</h4>
+          <p>Janvaani never asks for, hears or stores a PIN. Type it only in your UPI app.</p>
+        </div>
+        <div class="step">
+          <span class="n">✦</span>
+          <h4>Honest status</h4>
+          <p>Six states, not four. “No action yet” is a real answer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section reveal">
+      <p class="quote">“The form takes ten minutes. Speaking takes ten seconds.”</p>
+    </div>
+
+    <footer class="site">
+      <span>Janvaani | Scaler X Wispr Flow</span>
+    </footer>
+  </section>
+
+  <!-- ============ ASSISTANT ============ -->
+  <section id="view-agent" class="view">
+    <div class="panel">
+      <div class="agent-head">
+        <h2>Janvaani assistant <span class="pill agent-pill">AI agent</span></h2>
+        <p class="sub">Say a problem, a ticket number, or “pay my tax” — it does the rest.</p>
+      </div>
+
+      <div class="thread" id="agent-thread" aria-live="polite"></div>
+      <div class="chips" id="agent-choices"></div>
+
+      <div class="row mt">
+        <input type="text" id="agent-input" placeholder="Type, or tap Speak and talk" autocomplete="off">
+        <button class="btn primary" id="agent-send" type="button" style="flex:0 0 auto">Send</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn quiet" id="agent-mic" type="button">🎙 Speak</button>
+        <button class="btn quiet" id="agent-restart" type="button">Start over</button>
+        <button class="btn quiet" id="agent-home" type="button">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section id="view-report" class="view">
+    <div class="panel">
+      <h2 id="report-title">Report a problem</h2>
+      <p class="sub" id="report-sub">Say what the problem is, and where. One sentence is enough.</p>
+
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <div id="readback"></div>
+      <div class="chips" id="choices"></div>
+
+      <div class="row mt" id="report-form">
+        <input type="text" id="report-input" placeholder="Or type here: streetlight not working near the school" autocomplete="off">
+        <button class="btn primary" id="btn-report-send" type="button" style="flex:0 0 auto">Send</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn quiet" id="report-mic" type="button">🎙 Speak instead</button>
+        <button class="btn quiet" id="report-home" type="button">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKET ============ -->
+  <section id="view-ticket" class="view">
+    <div class="panel">
+      <div class="ticket">
+        <div class="label">Your ticket number</div>
+        <div class="number" id="ticket-number">—</div>
+        <div class="speak-hint" id="ticket-speak-hint">Say this number to any ward staff member</div>
+      </div>
+
+      <div class="readback mt" id="ticket-meta"></div>
+
+      <div class="sms" id="ticket-sms-wrap">
+        <div class="sms-title">SMS sent to your phone (simulated)</div>
+        <div class="sms-body" id="ticket-sms">—</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-ticket-status" type="button">Check this ticket</button>
+        <button class="btn quiet" id="btn-ticket-again" type="button">Report another</button>
+        <button class="btn quiet" id="btn-ticket-home" type="button">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATUS ============ -->
+  <section id="view-status" class="view">
+    <div class="panel">
+      <h2>Check a complaint</h2>
+      <p class="sub">Enter your mobile number and ticket number. Both are needed to keep complaints private.</p>
+      <div class="row">
+        <div>
+          <label class="field" for="status-phone">Mobile number</label>
+          <input type="tel" id="status-phone" inputmode="numeric" maxlength="14" placeholder="10 digit mobile number">
+        </div>
+        <div>
+          <label class="field" for="status-ticket">Ticket number</label>
+          <input type="text" id="status-ticket" placeholder="JV-LAMP-2917" autocomplete="off">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btn-status-check" type="button">Check status</button>
+        <button class="btn quiet" id="status-home" type="button">Home</button>
+      </div>
+      <div id="status-out" class="mt"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAX ============ -->
+  <section id="view-tax" class="view">
+    <div class="panel">
+      <h2>My municipal tax</h2>
+      <p class="sub">Enter your mobile number to see what is due, and any late fee already added.</p>
+      <div class="row">
+        <div>
+          <label class="field" for="tax-phone">Mobile number</label>
+          <input type="tel" id="tax-phone" inputmode="numeric" maxlength="14" placeholder="10 digit mobile number">
+        </div>
+        <div style="flex:0 0 auto; display:flex; align-items:flex-end;">
+          <button class="btn primary" id="btn-tax-load" type="button">Show my tax</button>
+        </div>
+      </div>
+      <div id="tax-list" class="mt"></div>
+      <div id="tax-sms"></div>
+      <div class="actions">
+        <button class="btn quiet" id="btn-reminder" type="button">🔔 Send me today's reminder</button>
+        <button class="btn quiet" id="tax-home" type="button">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAYMENT ============ -->
+  <section id="view-payment" class="view">
+    <div class="panel">
+      <h2 id="pay-title">Pay tax</h2>
+      <p class="sub">Check the amount, then pay inside your own UPI app.</p>
+
+      <div class="pin-warning">
+        <strong>Never say your PIN aloud</strong>
+        Janvaani has no PIN box. Type it only in your UPI app — never here.
+      </div>
+
+      <table class="breakdown" id="pay-breakdown"></table>
+
+      <div class="phone-frame">
+        <div class="app-name">Your UPI app (this is a mock screen)</div>
+        <div class="to">Paying to</div>
+        <div style="font-weight:650">Municipal Corporation</div>
+        <div class="amt" id="pay-amount">₹0</div>
+        <div class="keypad" aria-hidden="true">
+          <span>1</span><span>2</span><span>3</span>
+          <span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span><span>9</span>
+          <span>·</span><span>0</span><span>⌫</span>
+        </div>
+        <p class="tiny muted" style="margin:0 0 10px">
+          This keypad is disabled on purpose. You type your PIN in the real UPI app,
+          never here.
+        </p>
+        <button class="btn amber" id="btn-pay-done" type="button" style="width:100%">I have paid in my UPI app</button>
+      </div>
+
+      <p class="tiny muted mt" id="pay-intent-note"></p>
+
+      <div class="actions">
+        <button class="btn quiet" id="btn-pay-back" type="button">« Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECEIPT ============ -->
+  <section id="view-receipt" class="view">
+    <div class="panel">
+      <h2>Payment done</h2>
+      <p class="sub">Saved against your property. The SMS below is simulated.</p>
+      <div id="receipt-out"></div>
+      <div class="sms" id="receipt-sms-wrap">
+        <div class="sms-title">SMS sent to your phone (simulated)</div>
+        <div class="sms-body" id="receipt-sms">—</div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btn-receipt-home" type="button">Back to home</button>
+        <button class="btn quiet" id="btn-receipt-tax" type="button">My tax again</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+<script src="/agent.js"></script>
+<script src="/install.js"></script>
+</body>
+</html>
