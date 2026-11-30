@@ -48,3 +48,4 @@ module.exports = (req, res) => {
   req.url = asked + (rest ? '?' + rest : '');
   return app(req, res);
 };
+
