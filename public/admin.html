@@ -27,7 +27,7 @@
     background: #ffffff; color: var(--text); font: inherit; font-size: 15px; outline: none; }
   .tax-form input[type="number"]:focus { border-color: #7fc9b0; box-shadow: 0 0 0 3px rgba(16, 185, 129, .14); }
   .tax-form .send { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
-  .tax-summary { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .tax-ok { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: #047857; }
 
   /* Sign-in */
   .gate { max-width: 380px; margin: 64px auto; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
@@ -145,10 +145,6 @@
 
     <div class="panel">
       <h3 style="margin:0 0 4px;font-size:17px">Send a tax bill to a phone number</h3>
-      <p class="tiny muted" style="margin:0">
-        The bill is saved against that mobile number, so the resident finds it in their app
-        under “Pay my tax”. The simulated SMS below is what they receive.
-      </p>
       <form class="tax-form" id="tax-form">
         <div>
           <label for="tax-new-phone">Mobile number</label>
@@ -182,9 +178,12 @@
     </div>
 
     <div class="panel">
-      <h3 style="margin:0 0 4px;font-size:17px">Tax records</h3>
-      <p class="tiny muted" style="margin:0 0 8px">Every bill sent to a mobile number, and what the resident still owes.</p>
-      <p class="tax-summary" id="tax-summary"></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <h3 style="margin:0;font-size:17px">Tax records</h3>
+        <div class="row" style="flex:0 0 auto">
+          <button class="btn quiet small" id="btn-reset-tax" type="button">Reset demo data</button>
+        </div>
+      </div>
       <div class="scroll" id="tax"></div>
     </div>
 

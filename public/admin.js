@@ -141,12 +141,6 @@ function fillTaxTypes(types) {
 }
 
 function renderTax(data) {
-  const summary = data.taxSummary || { outstanding: 0, overdue: 0, receipts: 0 };
-  $('tax-summary').textContent =
-    '₹' + Number(summary.outstanding || 0).toLocaleString('en-IN') + ' outstanding · ' +
-    Number(summary.overdue || 0) + ' overdue · ' +
-    Number(summary.receipts || 0) + ' receipt(s) issued';
-
   const rows = data.taxRecords || [];
   if (!rows.length) {
     $('tax').innerHTML = '<p class="muted">No tax records yet. Send the first bill above.</p>';
@@ -214,10 +208,7 @@ $('tax-form').addEventListener('submit', async (event) => {
       '<div class="sms-title">SMS sent to ' + escapeHtml(record.phone) + ' (simulated)</div>' +
       '<div class="sms-body">' + escapeHtml(result.data.sms) + '</div>' +
     '</div>' +
-    '<p class="tiny muted" style="margin-top:8px">' +
-      'It now shows in the resident app when ' + escapeHtml(record.phone) +
-      ' is entered under “Pay my tax”.' +
-    '</p>';
+    '<p class="tax-ok">SMS Sent Successfully!</p>';
 
   const keepType = body.taxType;
   event.target.reset();
@@ -372,6 +363,15 @@ function renderComplaints(data) {
     });
   });
 }
+
+$('btn-reset-tax').addEventListener('click', async () => {
+  if (!confirm('Restore the demo data? Every tax bill sent in this copy will be removed.')) return;
+  const result = await api('/api/admin/reset', { method: 'POST', body: {} });
+  if (result.ok) {
+    toast('Demo data restored');
+    load();
+  }
+});
 
 $('btn-reset').addEventListener('click', async () => {
   if (!confirm('Restore the demo data? Everything filed in this copy will be replaced.')) return;
