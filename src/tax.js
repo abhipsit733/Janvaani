@@ -7,6 +7,14 @@ const T = require('./text');
 const PENALTY_RATE = 0.02; // 2% of the tax per late month
 const PENALTY_MIN = 20;
 
+// The bills a ward office can raise from the staff console.
+const TAX_TYPES = [
+  { key: 'property', label: 'Property tax' },
+  { key: 'water', label: 'Water tax' },
+  { key: 'drainage', label: 'Drainage / sewerage tax' },
+  { key: 'other', label: 'Municipal tax' }
+];
+
 function cleanPhone(phone) {
   return String(phone || '').replace(/\D/g, '').slice(-10);
 }
@@ -60,6 +68,75 @@ function forPhone(phone, todayIso) {
 
 function byId(id) {
   return store.data().taxRecords.find((item) => item.id === id) || null;
+}
+
+function typeFor(key) {
+  const wanted = String(key || '').trim().toLowerCase();
+  return TAX_TYPES.find((item) => item.key === wanted) || null;
+}
+
+/* A ward clerk raising a bill for a mobile number. The record is stored against
+   that number, which is exactly how the resident app finds it again: there is
+   no separate account to create. */
+function create(input) {
+  const data = input && typeof input === 'object' ? input : {};
+  const phone = cleanPhone(data.phone);
+  if (phone.length !== 10) {
+    return { ok: false, error: 'phone', message: 'Enter the 10 digit mobile number this bill is for.' };
+  }
+
+  const propertyNo = String(data.propertyNo || '').trim().slice(0, 80);
+  if (propertyNo.length < 2) {
+    return { ok: false, error: 'property', message: 'Add the property or connection number.' };
+  }
+
+  const type = typeFor(data.taxType);
+  if (!type) {
+    return { ok: false, error: 'taxType', message: 'Choose what kind of tax this is.' };
+  }
+
+  const amount = Math.round(Number(data.amount));
+  if (!Number.isFinite(amount) || amount < 1 || amount > 10000000) {
+    return { ok: false, error: 'amount', message: 'Enter the tax amount in rupees.' };
+  }
+
+  const dueDate = String(data.dueDate || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate) || Number.isNaN(Date.parse(dueDate))) {
+    return { ok: false, error: 'dueDate', message: 'Choose a due date for this bill.' };
+  }
+
+  const ownerName = String(data.ownerName || '').trim().slice(0, 80) || null;
+  const now = new Date().toISOString();
+  const record = {
+    id: 'tax_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    phone,
+    propertyNo,
+    ownerName,
+    taxType: type.key,
+    taxLabel: type.label,
+    amount,
+    dueDate,
+    paid: false,
+    paidAt: null,
+    issuedAt: now,
+    issuedBy: 'ward-office',
+    reminders: []
+  };
+
+  const view = decorate(record);
+  const body = billText(view);
+  record.reminders.push({ at: now, channel: 'sms', body, state: 'bill' });
+  store.data().taxRecords.unshift(record);
+  store.save();
+  users.touch(phone, ownerName ? { name: ownerName } : null);
+
+  return { ok: true, record: view, sms: body };
+}
+
+function billText(view) {
+  return 'Janvaani: a ' + view.taxLabel + ' bill of Rs ' + view.amount + ' for ' +
+    view.propertyNo + ' has been raised. Due ' + view.dueDateNice + '. Open Janvaani, ' +
+    'enter ' + view.phone + ' under "Pay my tax" and pay from your own UPI app.';
 }
 
 function ownerOf(phone) {
@@ -173,5 +250,6 @@ function summary(todayIso) {
 }
 
 module.exports = {
-  forPhone, byId, pay, receipts, sendReminders, summary, decorate, penaltyFor, cleanPhone, ownerOf
+  TAX_TYPES, create, forPhone, byId, pay, receipts, sendReminders, summary, decorate,
+  penaltyFor, cleanPhone, ownerOf
 };

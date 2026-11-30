@@ -396,6 +396,7 @@ async function handleApi(req, res, method, pathname, url) {
       complaints: complaints.list(),
       complaintStats: complaints.stats(),
       taxSummary: tax.summary(),
+      taxTypes: tax.TAX_TYPES,
       taxRecords: store.data().taxRecords.map((record) => tax.decorate(record)),
       receipts: store.data().receipts.slice(0, 40),
       users: users.overview(),
@@ -404,6 +405,17 @@ async function handleApi(req, res, method, pathname, url) {
       demoPassword: auth.isDefaultPassword() && !process.env.ADMIN_PASSWORD,
       demoUsername: auth.isDefaultUsername() && !process.env.ADMIN_USERNAME ? auth.demoUsername() : ''
     });
+  }
+
+  // A clerk raising a tax bill for a mobile number. The resident sees it the
+  // moment they open "Pay my tax" with that number.
+  if (method === 'POST' && pathname === '/api/admin/tax') {
+    const input = await readBody(req);
+    const result = tax.create(input);
+    if (!result.ok) {
+      return sendJson(res, 400, { error: result.error, message: result.message });
+    }
+    return sendJson(res, 201, { ok: true, record: result.record, sms: result.sms });
   }
 
   if (method === 'POST' && pathname === '/api/admin/status') {
@@ -483,4 +495,3 @@ if (require.main === module) {
 // request listener the local server uses.
 module.exports = (req, res) => server.emit('request', req, res);
 module.exports.server = server;
-

@@ -68,8 +68,10 @@ amount, late fee and total are read out before you pay.
   fully green, so nobody can quietly move it back.
 - **Phone + ticket lookup, both required**, so a ticket number alone cannot read a
   neighbour's complaint.
-- **Tax reminders with late-fee maths**, a simulated SMS, a mock UPI screen that
-  produces a receipt, and a staff console that runs the reminder job.
+- **Tax bills from both ends.** A clerk can send a bill to any mobile number
+  from the staff console, and the resident finds it under *Pay my tax* using
+  that number. **Tax reminders with late-fee maths**, a simulated SMS, a mock UPI
+  screen that produces a receipt, and a staff console that runs the reminder job.
 - **Hindi is understood and spoken**, though the interface labels are English, and
   "kal" is assumed to mean tomorrow, the date is always read back to confirm.
 
@@ -141,4 +143,3 @@ All optional. See `.env.example`.
 | `DATA_DIR` | Move the data file (default `./data`) |
 | `OPENAI_API_KEY` | Optional smarter understanding. **Not needed.** |
 | `OPENAI_MODEL` | Defaults to `gpt-4o-mini` |
-

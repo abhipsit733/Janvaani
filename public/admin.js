@@ -111,7 +111,122 @@ async function load() {
   }
   const data = result.data;
   renderComplaints(data);
+  fillTaxTypes(data.taxTypes);
+  renderTax(data);
 }
+
+/* ---------------- tax bills ---------------- */
+
+const TAX_STATE_LABELS = {
+  paid: 'Paid',
+  overdue: 'Overdue',
+  'due-soon': 'Due soon',
+  upcoming: 'Upcoming'
+};
+
+const FALLBACK_TAX_TYPES = [
+  { key: 'property', label: 'Property tax' },
+  { key: 'water', label: 'Water tax' },
+  { key: 'drainage', label: 'Drainage / sewerage tax' },
+  { key: 'other', label: 'Municipal tax' }
+];
+
+function fillTaxTypes(types) {
+  const select = $('tax-new-type');
+  if (select.options.length) return;
+  const list = Array.isArray(types) && types.length ? types : FALLBACK_TAX_TYPES;
+  select.innerHTML = list.map((type) =>
+    '<option value="' + escapeHtml(type.key) + '">' + escapeHtml(type.label) + '</option>'
+  ).join('');
+}
+
+function renderTax(data) {
+  const summary = data.taxSummary || { outstanding: 0, overdue: 0, receipts: 0 };
+  $('tax-summary').textContent =
+    '₹' + Number(summary.outstanding || 0).toLocaleString('en-IN') + ' outstanding · ' +
+    Number(summary.overdue || 0) + ' overdue · ' +
+    Number(summary.receipts || 0) + ' receipt(s) issued';
+
+  const rows = data.taxRecords || [];
+  if (!rows.length) {
+    $('tax').innerHTML = '<p class="muted">No tax records yet. Send the first bill above.</p>';
+    return;
+  }
+
+  $('tax').innerHTML =
+    '<table class="data"><thead><tr>' +
+      '<th>Mobile</th><th>Property</th><th>Tax</th><th>Due</th><th>Total</th><th>State</th>' +
+    '</tr></thead><tbody>' +
+    rows.map((record) =>
+      '<tr>' +
+        '<td><strong>' + escapeHtml(record.phone) + '</strong>' +
+          (record.ownerName ? '<div class="tiny muted">' + escapeHtml(record.ownerName) + '</div>' : '') +
+        '</td>' +
+        '<td>' + escapeHtml(record.propertyNo) + '</td>' +
+        '<td>' + escapeHtml(record.taxLabel) + '</td>' +
+        '<td>' + escapeHtml(record.dueDateNice || record.dueDate || '—') + '</td>' +
+        '<td><strong>₹' + Number(record.total || 0).toLocaleString('en-IN') + '</strong>' +
+          (record.penalty && record.penalty.amount
+            ? '<div class="tiny muted">incl. ₹' + record.penalty.amount + ' late fee</div>'
+            : '') +
+        '</td>' +
+        '<td><span class="pill ' + escapeHtml(record.state) + '">' +
+          escapeHtml(TAX_STATE_LABELS[record.state] || record.state) + '</span></td>' +
+      '</tr>'
+    ).join('') +
+    '</tbody></table>';
+}
+
+function defaultDueDate() {
+  return new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+$('tax-new-due').value = defaultDueDate();
+
+$('tax-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('btn-send-tax');
+  const body = {
+    phone: $('tax-new-phone').value,
+    ownerName: $('tax-new-owner').value,
+    propertyNo: $('tax-new-property').value,
+    taxType: $('tax-new-type').value,
+    amount: $('tax-new-amount').value,
+    dueDate: $('tax-new-due').value
+  };
+
+  button.disabled = true;
+  const result = await api('/api/admin/tax', { method: 'POST', body });
+  button.disabled = false;
+
+  if (result.status === 401) {
+    showGate();
+    return;
+  }
+  if (!result.ok) {
+    toast(result.data.message || 'Could not send that bill');
+    return;
+  }
+
+  const record = result.data.record;
+  $('tax-sent').innerHTML =
+    '<div class="sms" style="margin-top:14px">' +
+      '<div class="sms-title">SMS sent to ' + escapeHtml(record.phone) + ' (simulated)</div>' +
+      '<div class="sms-body">' + escapeHtml(result.data.sms) + '</div>' +
+    '</div>' +
+    '<p class="tiny muted" style="margin-top:8px">' +
+      'It now shows in the resident app when ' + escapeHtml(record.phone) +
+      ' is entered under “Pay my tax”.' +
+    '</p>';
+
+  const keepType = body.taxType;
+  event.target.reset();
+  $('tax-new-due').value = defaultDueDate();
+  $('tax-new-type').value = keepType;
+
+  load();
+  toast('Tax bill sent to ' + record.phone);
+});
 
 /* Small line icons drawn in code, so nothing extra has to load. */
 const STEP_ICONS = {
