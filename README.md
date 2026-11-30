@@ -141,3 +141,4 @@ All optional. See `.env.example`.
 | `DATA_DIR` | Move the data file (default `./data`) |
 | `OPENAI_API_KEY` | Optional smarter understanding. **Not needed.** |
 | `OPENAI_MODEL` | Defaults to `gpt-4o-mini` |
+
