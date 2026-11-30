@@ -14,3 +14,4 @@ for (const route of Object.keys(icons.ROUTES)) {
   fs.writeFileSync(file, icons.forRoute(route));
   console.log('wrote', path.relative(path.join(__dirname, '..'), file));
 }
+
