@@ -502,6 +502,9 @@ select:focus {
 .record { background: #fbfcfe; border-color: var(--line); }
 .record.overdue { background: #fffafb; border-color: #f3c2cd; }
 
+/* the resident's tax cards sit on the same light sky blue as a ticket status */
+#tax-list .record { background: #e0f2fe; border-color: #bae6fd; }
+
 .phone-frame { background: #ffffff; border-color: #e3e8f1; }
 .keypad span { background: #f2f5fa; color: #46536f; }
 

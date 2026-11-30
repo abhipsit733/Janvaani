@@ -1,33 +1,5 @@
 {
   "complaints": [],
-  "taxRecords": [
-    {
-      "id": "tax_seed_1",
-      "phone": "9876543210",
-      "propertyNo": "Ward 12 / House 45-B",
-      "ownerName": "Abhipsit Hore",
-      "taxType": "property",
-      "taxLabel": "Property tax",
-      "amount": 2450,
-      "dueDate": "2026-12-10",
-      "paid": false,
-      "paidAt": null,
-      "reminders": []
-    },
-    {
-      "id": "tax_seed_2",
-      "phone": "9876543210",
-      "propertyNo": "Ward 12 / House 45-B",
-      "ownerName": "Abhipsit Hore",
-      "taxType": "water",
-      "taxLabel": "Water tax",
-      "amount": 680,
-      "dueDate": "2026-11-18",
-      "paid": false,
-      "paidAt": null,
-      "reminders": []
-    }
-  ],
+  "taxRecords": [],
   "receipts": []
 }
-
