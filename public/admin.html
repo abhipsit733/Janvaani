@@ -19,6 +19,16 @@
   .scroll { overflow-x: auto; }
   .urgent { color: var(--rose); font-weight: 650; }
 
+  /* Raising a tax bill */
+  .tax-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; margin-top: 14px; }
+  .tax-form label { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+  .tax-form input, .tax-form select { width: 100%; box-sizing: border-box; }
+  .tax-form input[type="number"] { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: #ffffff; color: var(--text); font: inherit; font-size: 15px; outline: none; }
+  .tax-form input[type="number"]:focus { border-color: #7fc9b0; box-shadow: 0 0 0 3px rgba(16, 185, 129, .14); }
+  .tax-form .send { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+  .tax-summary { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+
   /* Sign-in */
   .gate { max-width: 380px; margin: 64px auto; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
   .gate h2 { margin: 0 0 6px; font-size: 21px; }
@@ -117,7 +127,7 @@
     <h2 style="margin:0 0 6px">Today's desk</h2>
     <p class="sub" style="margin-bottom:20px">
       Every complaint a resident filed, what they actually said, and where.
-      Open a complaint to see the full story and answer it.
+      Open a complaint to see the full story and answer it, or raise a tax bill for a mobile number.
     </p>
 
     <div class="panel">
@@ -131,6 +141,51 @@
         </div>
       </div>
       <div class="scroll mt" id="complaints"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 4px;font-size:17px">Send a tax bill to a phone number</h3>
+      <p class="tiny muted" style="margin:0">
+        The bill is saved against that mobile number, so the resident finds it in their app
+        under “Pay my tax”. The simulated SMS below is what they receive.
+      </p>
+      <form class="tax-form" id="tax-form">
+        <div>
+          <label for="tax-new-phone">Mobile number</label>
+          <input id="tax-new-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="10 digit number" required>
+        </div>
+        <div>
+          <label for="tax-new-owner">Owner name</label>
+          <input id="tax-new-owner" type="text" maxlength="80" placeholder="Optional">
+        </div>
+        <div>
+          <label for="tax-new-property">Property / connection no.</label>
+          <input id="tax-new-property" type="text" maxlength="80" placeholder="Ward 12 / House 45-B" required>
+        </div>
+        <div>
+          <label for="tax-new-type">Tax type</label>
+          <select id="tax-new-type"></select>
+        </div>
+        <div>
+          <label for="tax-new-amount">Amount (₹)</label>
+          <input id="tax-new-amount" type="number" min="1" step="1" placeholder="2450" required>
+        </div>
+        <div>
+          <label for="tax-new-due">Due date</label>
+          <input id="tax-new-due" type="date" required>
+        </div>
+        <div class="send">
+          <button class="btn primary small" id="btn-send-tax" type="submit">Send tax to this number</button>
+        </div>
+      </form>
+      <div id="tax-sent"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 4px;font-size:17px">Tax records</h3>
+      <p class="tiny muted" style="margin:0 0 8px">Every bill sent to a mobile number, and what the resident still owes.</p>
+      <p class="tax-summary" id="tax-summary"></p>
+      <div class="scroll" id="tax"></div>
     </div>
 
     <footer class="site">
