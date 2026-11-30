@@ -83,3 +83,4 @@ function reset() {
 }
 
 module.exports = { init, data, save, reset, isPersistent: () => persistent, DATA_DIR };
+
