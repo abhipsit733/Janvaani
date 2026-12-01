@@ -35,7 +35,7 @@ The app starts with an empty desk, so the tax demo begins in the staff console:
 raise a bill first, then find and pay it as the resident. The whole loop takes a
 minute.
 
-| What | Value |
+| What | Value (Example) |
 | --- | --- |
 | Mobile number | `9876543210` |
 | Property | Ward 12 / House 45-B |
