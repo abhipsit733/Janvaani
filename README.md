@@ -27,11 +27,21 @@ if the files are not on disk. `npm run icons` writes the exact PNGs into
 
 ## Try it in 60 seconds
 
+The app starts with an empty desk, so the tax demo begins in the staff console:
+raise a bill first, then find and pay it as the resident. The whole loop takes a
+minute.
+
 | What | Value |
 | --- | --- |
 | Mobile number | `9876543210` |
 | Property | Ward 12 / House 45-B |
-| Water tax | ₹680, already 9 days late |
+| Staff sign-in | `admin` / `janvaani2026` |
+
+**Raise a bill:** open `/admin`, sign in, and use *Send a tax bill to a phone
+number*: mobile `9876543210`, property `Ward 12 / House 45-B`, water tax, `₹680`,
+and a due date a few days in the past so the late fee has something to work on.
+The page confirms *SMS Sent Successfully!* and the bill appears under *Tax
+records*.
 
 **Report:** tap the big mic and say *"The streetlight near Gandhi Park in Ward 12
 has been off for five days."* Janvaani reads the problem, place and urgency back,
@@ -40,8 +50,11 @@ you say yes and type `9876543210`, and it spells out your ticket number.
 **Status:** put the same phone number and the ticket number Janvaani read out to
 you, and you get the full timeline, including the cases where nothing happened.
 
-**Pay tax:** enter the phone number, tap *Pay now* on the late water tax, and the
-amount, late fee and total are read out before you pay.
+**Pay tax:** enter the phone number, tap *Pay now* on the bill you just raised,
+and the amount, late fee and total are read out before you pay.
+
+**Start over:** *Reset demo data* in the staff console empties the complaints,
+bills and receipts again, so the next person starts from a clean desk.
 
 ## What actually works
 
