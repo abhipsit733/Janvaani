@@ -5,7 +5,7 @@
 **Speak your civic problem. Get a ticket you can check. Pay your municipal tax
 without typing anything except your UPI PIN.**
 
-**Live demo:** <https://janvaani-ashen.vercel.app> — resident app at `/`, staff
+**Live demo:** <https://janvaani-ashen.vercel.app>, resident app at `/`, staff
 console at `/admin` (`admin` / `janvaani2026`). The hosted copy keeps data in
 memory, so a restart can clear it; the Docker run below saves to `data/db.json`.
 
