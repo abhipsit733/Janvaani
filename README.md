@@ -5,6 +5,10 @@
 **Speak your civic problem. Get a ticket you can check. Pay your municipal tax
 without typing anything except your UPI PIN.**
 
+**Live demo:** <https://janvaani-ashen.vercel.app> — resident app at `/`, staff
+console at `/admin` (`admin` / `janvaani2026`). The hosted copy keeps data in
+memory, so a restart can clear it; the Docker run below saves to `data/db.json`.
+
 
 ## Start it (one command)
 
@@ -53,8 +57,9 @@ you, and you get the full timeline, including the cases where nothing happened.
 **Pay tax:** enter the phone number, tap *Pay now* on the bill you just raised,
 and the amount, late fee and total are read out before you pay.
 
-**Start over:** *Reset demo data* in the staff console empties the complaints,
-bills and receipts again, so the next person starts from a clean desk.
+**Start over:** *Reset demo data* in the staff console clears the complaints,
+bills, receipts and remembered residents again, so the next person starts from a
+clean desk.
 
 ## What actually works
 
@@ -69,8 +74,9 @@ bills and receipts again, so the next person starts from a clean desk.
   Resolved, and **No action yet**, so silence on a complaint becomes visible.
 - **A staff console behind a password.** Sessions are random cookies, the
   password is stored only as a salted hash, and repeated wrong guesses are
-  slowed down. Only signed-in staff can read complaints, phone numbers or
-  payments.
+  slowed down. The whole complaint book, every resident's history and the ward
+  totals need the password; without signing in, a visitor can only open one
+  number's own tickets, tax and receipts.
 - **Every resident is remembered**, by mobile number, with what they filed,
   what they paid, and when they were last in touch, so staff can see the person
   behind a ticket instead of a bare number.
@@ -92,8 +98,8 @@ bills and receipts again, so the next person starts from a clean desk.
 
 SMS is shown on screen (no gateway). The UPI screen is a mock: a button approves
 the payment and the receipt is generated locally. The municipal backend is this
-app, and the staff console only flips status. Nothing here has been tested with a
-real municipal API, real residents or real payments.
+app, and the staff console just records what a clerk would do. Nothing here has
+been tested with a real municipal API, real residents or real payments.
 
 ## Keep your PIN safe
 
@@ -125,7 +131,8 @@ No frameworks, no build step, no dependencies:
 `server.js` is the HTTP server and API, `src/` is the logic (storage,
 text, extraction, complaints, tax, the PIN guard, icons) and `public/` is the app
 itself, with `install.js` (install button, offline cache, microphone warm-up),
-`sw.js` (offline cache) and `data/seed.json` (demo data).
+`sw.js` (offline cache) and `data/seed.json` (the empty starting data that Reset
+demo data restores).
 
 `src/extract.js` matches Hindi and English words per problem type, pulls out
 urgency, ward and landmark, and scores its confidence; a low score makes it ask
